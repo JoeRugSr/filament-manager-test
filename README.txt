@@ -1,1 +1,1 @@
-ISOLATED TEST BUILD ONLY. Deploy only to filament-manager-test. Synthetic seed: 5 rows, 7 spools. No Firebase code. Do not restore personal backups here. Browser and offline tests pending.
+Version 1.5 beta 3 — isolated test only. Upload only to filament-manager-test. Synthetic seed, separate local storage, no Firebase. Existing test data retained. Manual code lookup uses unique compatible Bambu manufacturer matches; ambiguous codes require manual entry. Offline navigation fallback limited to test root/index. Security hardening and live device regression pending.
