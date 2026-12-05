@@ -1,1 +1,5 @@
-Version 1.5 beta 3 — isolated test only. Upload only to filament-manager-test. Synthetic seed, separate local storage, no Firebase. Existing test data retained. Manual code lookup uses unique compatible Bambu manufacturer matches; ambiguous codes require manual entry. Offline navigation fallback limited to test root/index. Security hardening and live device regression pending.
+Filament Manager 1.5 beta 4 — isolated security test only.
+Upload all files to filament-manager-test, never production.
+Synthetic inventory and existing test storage key retained. Cloud disabled.
+Encrypted backups: AES-256-GCM, PBKDF2 SHA-256 600000 iterations, random salt and IV. Password cannot be recovered. Restore validates rows and history and clears Undo after explicit confirmation. Standard backups remain readable. Limits: 8 MiB import, 20 MiB image, 2000 rows, 10000 imported history records, 999999 per quantity. Only latest 200 history records displayed; full history exported.
+CSP restricts scripts and connections but allows pinned CDN libraries and OCR WebAssembly; CDN integrity and vulnerability audit remain outstanding. Live browser OCR and Excel export must be tested. Firebase and production privacy changes not included. No production approval.
