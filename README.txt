@@ -9,3 +9,5 @@ Beta 5 stage A: startup and Undo validation, failed-save rollback, raw recovery 
 Stage B1: Google authentication only; no Firestore SDK or writes. Test project only. Live browser sign-in not yet tested.
 
 Stage B2: manual test-only cloud creation, server verification and optimistic revision updates. No automatic sync or offline queue. Conflicts stop without overwriting. Reopening requires checking cloud again; export local backup before accepting a differing cloud copy. Live testing required.
+
+Stage B3: account-scoped persistent verified baseline; same-account auth callbacks preserve it; pending local changes shown. First check after upgrading from B2 may require explicit cloud acceptance because B2 did not persist a baseline. Back up local changes first. Manual sync only; genuine conflicts stop. No Firebase rules changes. Live browser testing required.
