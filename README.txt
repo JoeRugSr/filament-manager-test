@@ -7,3 +7,5 @@ CSP restricts scripts and connections but allows pinned CDN libraries and OCR We
 Beta 5 stage A: startup and Undo validation, failed-save rollback, raw recovery download, cloud envelope helper (not connected). Test site only. Production integration and dependency integrity pending.
 
 Stage B1: Google authentication only; no Firestore SDK or writes. Test project only. Live browser sign-in not yet tested.
+
+Stage B2: manual test-only cloud creation, server verification and optimistic revision updates. No automatic sync or offline queue. Conflicts stop without overwriting. Reopening requires checking cloud again; export local backup before accepting a differing cloud copy. Live testing required.
