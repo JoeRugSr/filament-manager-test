@@ -15,3 +15,5 @@ Stage B3: account-scoped persistent verified baseline; same-account auth callbac
 Stage B4: three-way merge, manual conflict choices, persistent pending writes and private plaintext recovery export. Recovery export is diagnostic, not a directly restorable inventory backup. Uncertain pending writes stop safely; manual reconciliation remains necessary. Test project only. Live browser and Firebase tests required.
 
 Stage B5: foreground automatic checks every 30 seconds, debounced local changes and reconnect/visibility checks. Manual setup and conflict decisions remain required. Errors pause automation until manual check. No background sync guarantee. Live testing required.
+
+Stage B6: retry recognized temporary network and concurrency interruptions with capped backoff. Permanent errors, uncertain pending writes and genuine conflicts still require manual review. Foreground live testing required.
