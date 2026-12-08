@@ -13,3 +13,5 @@ Stage B2: manual test-only cloud creation, server verification and optimistic re
 Stage B3: account-scoped persistent verified baseline; same-account auth callbacks preserve it; pending local changes shown. First check after upgrading from B2 may require explicit cloud acceptance because B2 did not persist a baseline. Back up local changes first. Manual sync only; genuine conflicts stop. No Firebase rules changes. Live browser testing required.
 
 Stage B4: three-way merge, manual conflict choices, persistent pending writes and private plaintext recovery export. Recovery export is diagnostic, not a directly restorable inventory backup. Uncertain pending writes stop safely; manual reconciliation remains necessary. Test project only. Live browser and Firebase tests required.
+
+Stage B5: foreground automatic checks every 30 seconds, debounced local changes and reconnect/visibility checks. Manual setup and conflict decisions remain required. Errors pause automation until manual check. No background sync guarantee. Live testing required.
