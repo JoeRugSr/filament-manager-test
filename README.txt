@@ -17,3 +17,5 @@ Stage B4: three-way merge, manual conflict choices, persistent pending writes an
 Stage B5: foreground automatic checks every 30 seconds, debounced local changes and reconnect/visibility checks. Manual setup and conflict decisions remain required. Errors pause automation until manual check. No background sync guarantee. Live testing required.
 
 Stage B6: retry recognized temporary network and concurrency interruptions with capped backoff. Permanent errors, uncertain pending writes and genuine conflicts still require manual review. Foreground live testing required.
+
+Stage B7: accessible radio-card conflict selection, labeled quantities and differing metadata, device-local recovery guidance. No change to merge, swatch, storage or cloud transaction logic. Recovery restoration is not implemented by this package; live UI and regression testing required.

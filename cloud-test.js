@@ -1,4 +1,4 @@
-// Stage B6: foreground automatic sync using the guarded B4 transaction path.
+// Stage B7: conflict presentation and device-local recovery guidance. Stage B6: foreground automatic sync using the guarded B4 transaction path.
 (()=>{
 const status=$('cloudstatus'), signin=$('testsignin'), signout=$('testsignout'), sync=$('testsync');
 let auth,db,user,busy=false,base=null,baseUid=null;
@@ -17,7 +17,32 @@ async function boot(){if(auth||busy)return;busy=true;controls();try{if(!window.f
 signin.onclick=async()=>{if(!auth){await boot();return}busy=true;controls();try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){show('Sign-in failed: '+(e.code||e.message))}finally{busy=false;controls();if(user)describe()}};
 signout.onclick=async()=>{busy=true;controls();try{await auth.signOut()}catch(e){show('Sign-out failed')}finally{busy=false;controls();if(!user)describe()}};
 function preserve(uid,local,remote){const k=metaKey+uid+"-conflict";const data={base,local,remote};const old=localStorage.getItem(k);if(old&&!same(JSON.parse(old),data)){const archive=k+"-"+crypto.randomUUID();localStorage.setItem(archive,old);if(localStorage.getItem(archive)!==old)throw Error("Recovery archive failed")}localStorage.setItem(k,JSON.stringify(data));if(!same(JSON.parse(localStorage.getItem(k)),data))throw Error("Recovery save failed");return data}
-function choose(data){return new Promise(resolve=>{const d=$("conflictmodal"), box=$("differences"), choices=Object.create(null);box.replaceChildren();const conflicts=Merge.plan(data.base?.state||{rows:[]},data.local,data.remote.state).filter(x=>x.conflict);if(!conflicts.length)box.append(el("p","Combined inventory failed validation (for example, duplicate filament identities). Choose a complete version or decide later."));for(const x of conflicts){const line=el("div",(x.l||x.c).color);const sel=document.createElement("select");for(const [v,r] of [["local",x.l],["cloud",x.c]]){const o=el("option",v+": "+(r?[r.brand,r.material,r.color,r.code,r.u,r.p,r.s,r.swatch||""].join(" / "):"deleted"));o.value=v;sel.append(o)}const placeholder=el("option","Choose a version");placeholder.value="";placeholder.disabled=true;placeholder.selected=true;sel.prepend(placeholder);sel.onchange=()=>{choices[x.id]=sel.value;$("keepmerge").disabled=Object.keys(choices).length!==conflicts.length||!conflicts.length};line.append(sel);box.append(line)}const finish=v=>{d.close();resolve(v)};$("keeplocal").onclick=()=>finish("local");$("keepcloud").onclick=()=>finish("cloud");$("keepmerge").onclick=()=>finish(choices);$("keepmerge").disabled=true;$("decidelater").onclick=()=>finish(null);d.oncancel=e=>{e.preventDefault();finish(null)};d.showModal()})}
+function choose(data){return new Promise(resolve=>{
+ const d=$("conflictmodal"),box=$("differences"),choices=Object.create(null),apply=$("keepmerge");
+ box.replaceChildren();
+ const conflicts=Merge.plan(data.base?.state||{rows:[]},data.local,data.remote.state).filter(x=>x.conflict);
+ if(!conflicts.length)box.append(el("p","Combined inventory failed validation (for example, duplicate filament identities). Choose a complete version or decide later."));
+ const fields=[["brand","Brand"],["material","Material"],["color","Color"],["code","Code"],["swatch","Custom swatch"]];
+ for(const [i,x] of conflicts.entries()){
+  const group=el("fieldset","");group.className="conflict-group";
+  const r=x.l||x.c;const legend=el("legend","");legend.append(swatch(r),document.createTextNode(r.color));group.append(legend);
+  group.append(el("p",[r.brand,r.material,r.code||"Code not recorded"].join(" · ")));
+  for(const [v,row] of [["local",x.l],["cloud",x.c]]){
+   const card=el("label","");card.className="conflict-choice";
+   const head=el("span","");head.className="conflict-choice-head";
+   const radio=document.createElement("input");radio.type="radio";radio.name="conflict-choice-"+i;radio.value=v;
+   head.append(radio,el("strong",v==="local"?"Local version — this device":"Cloud version"));card.append(head);
+   if(row){const counts=el("span","");counts.className="conflict-counts";
+    for(const [k,name] of [["u","Unopened"],["p","In use"],["s","Storage"]]){const cell=el("span","");cell.append(el("small",name),el("strong",String(row[k])));counts.append(cell)}card.append(counts);
+    for(const [k,name] of fields){if(x.l?.[k]!==x.c?.[k]){const detail=el("span",name+": "+(row[k]||"Not recorded"));detail.className="conflict-detail";card.append(detail)}}
+   }else card.append(el("span","Deleted in this version"));
+   radio.onchange=()=>{choices[x.id]=v;for(const c of group.querySelectorAll(".conflict-choice"))c.classList.toggle("selected",c.querySelector("input").checked);apply.disabled=Object.keys(choices).length!==conflicts.length||!conflicts.length};
+   group.append(card);
+  }box.append(group);
+ }
+ const finish=v=>{d.close();resolve(v)};
+ $("keeplocal").onclick=()=>finish("local");$("keepcloud").onclick=()=>finish("cloud");apply.onclick=()=>finish(choices);apply.disabled=true;$("decidelater").onclick=()=>finish(null);d.oncancel=e=>{e.preventDefault();finish(null)};d.showModal();
+})}
 const snapshot=()=>clone(Security.live(state));
 function recoveryExport(uid){const prefix=metaKey+uid+'-';const records=Object.create(null);for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k===prefix+'pending'||k===prefix+'conflict'||k.startsWith(prefix+'conflict-')))records[k.slice(prefix.length)]=localStorage.getItem(k)}return {format:'fm-test-cloud-recovery-v1',exportedAt:new Date().toISOString(),local:clone(state),baseline:readBase(uid),records}}
 $('exportrecovery').onclick=()=>{if(busy||!user)return;try{if(!confirm('Export private, unencrypted recovery data? Keep this file secure.'))return;download('filament-test-cloud-recovery.json',JSON.stringify(recoveryExport(user.uid),null,2),'application/json')}catch(e){alert('Recovery export failed. Saved data retained.')}};
