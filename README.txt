@@ -19,3 +19,5 @@ Stage B5: foreground automatic checks every 30 seconds, debounced local changes 
 Stage B6: retry recognized temporary network and concurrency interruptions with capped backoff. Permanent errors, uncertain pending writes and genuine conflicts still require manual review. Foreground live testing required.
 
 Stage B7: accessible radio-card conflict selection, labeled quantities and differing metadata, device-local recovery guidance. No change to merge, swatch, storage or cloud transaction logic. Recovery restoration is not implemented by this package; live UI and regression testing required.
+
+Stage B8: compact header and totals, administrative controls in Account & synchronization, contextual conflict/manual check shortcut. Existing sync and storage logic retained. Live device testing pending. Emergency recovery conversion is a separate manual procedure; no recovery manager added.
