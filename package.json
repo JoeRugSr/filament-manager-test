@@ -1,0 +1,11 @@
+{
+  "name": "filament-manager-test",
+  "version": "1.5.0-beta.5",
+  "private": true,
+  "description": "Filament Manager test application dependency manifest for security monitoring.",
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "firebase": "10.14.1",
+    "tesseract.js": "5.1.1"
+  }
+}
