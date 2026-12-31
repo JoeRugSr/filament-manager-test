@@ -1,0 +1,151 @@
+FILAMENT MANAGER
+Hardened OCR Engine
+Third-Party Software Notices
+
+Status: Candidate distribution documentation.
+Pending final licensing and security review.
+
+This OCR engine incorporates third-party open-source
+software and recognition model data. The applicable
+license texts and attribution documents are included
+in the accompanying licenses directory.
+
+1. TESSERACT OCR
+
+Version: 5.5.5
+Source: https://github.com/tesseract-ocr/tesseract
+Source commit:
+4292f6890aa86ef64eba32090358f40f69dd6d28
+
+License: Apache License, Version 2.0
+
+Documents:
+  licenses/Tesseract-LICENSE.txt
+  licenses/Tesseract-AUTHORS.txt
+
+Build modifications and restrictions:
+  Custom WebAssembly compilation.
+  English LSTM recognition only.
+  Legacy recognition engine disabled.
+  Training tools and tests excluded from runtime build.
+  OpenMP and SIMD disabled.
+  Debug bitmap font initialization disabled.
+  Restricted memory-based recognition interface added.
+
+2. LEPTONICA
+
+Version: 1.87.0, with security backport
+Source: https://github.com/DanBloomberg/leptonica
+Source commit:
+13275a278eb55b5746e33f95fbf5a2c8f604b3ab
+
+License: BSD 2-Clause
+
+Document:
+  licenses/Leptonica-LICENSE.txt
+
+Modification disclosure:
+  src/bytearray.c modified to incorporate the upstream
+  oversized-stream protection associated with
+  CVE-2026-137063.
+
+Upstream security fix commit:
+c493a776e6bc6cfb1d8d15152a0b74f3d15b33fd
+
+External image codec support disabled in this build.
+
+3. ENGLISH RECOGNITION MODEL
+
+Source: https://github.com/naptha/tessdata
+Source commit:
+806cd9adc8c6e8abc11c782db1818c990576bebc
+
+Model: 4.0.0_best_int/eng.traineddata.gz
+
+License: Apache License, Version 2.0,
+as documented by the verified source repository.
+
+Document:
+  licenses/Naptha-tessdata-LICENSE.txt
+
+Compressed model SHA-256:
+45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91
+
+Uncompressed model SHA-256:
+5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747
+
+The model was verified against its preserved source.
+Original model training and conversion were not
+independently reproduced.
+
+4. EMSCRIPTEN
+
+Version: 4.0.15
+Source: https://github.com/emscripten-core/emscripten
+
+Emscripten is available under the MIT license and
+the University of Illinois/NCSA Open Source License.
+
+Documents:
+  licenses/Emscripten-LICENSE.txt
+  licenses/Emscripten-AUTHORS.txt
+
+The generated JavaScript and WebAssembly runtime
+incorporate applicable Emscripten runtime components,
+including lifecycle and compatibility support.
+
+5. MUSL C STANDARD LIBRARY
+
+Source: https://musl.libc.org/
+
+The applicable copyright and licensing declarations
+are preserved from the exact pinned Emscripten
+toolchain used to compile this engine.
+
+Document:
+  licenses/musl-COPYRIGHT.txt
+
+6. DLMALLOC
+
+Version identified in source: 2.8.6
+Original author: Doug Lea
+
+The original allocator source contains a public-domain
+declaration. Applicable Emscripten modifications and
+runtime support are covered by their respective notices.
+
+Document:
+  licenses/dlmalloc-source-header.txt
+
+7. LLVM RUNTIME COMPONENTS
+
+Source: https://github.com/llvm/llvm-project
+
+The compiled engine includes LLVM C++ standard library,
+C++ ABI and compiler runtime components.
+
+The complete applicable licensing documents are
+preserved from the pinned toolchain.
+
+Documents:
+  licenses/LLVM-libcxx-LICENSE.txt
+  licenses/LLVM-libcxxabi-LICENSE.txt
+  licenses/LLVM-compiler-rt-LICENSE.txt
+
+8. BUILD TOOLCHAIN
+
+Emscripten SDK container:
+emscripten/emsdk@sha256:27bc6267cb285223b8aebb7627bfebae7cb3ad2aaa0d5923b8aa5321793033e8
+
+The build toolchain itself is not included in the
+candidate OCR runtime distribution.
+
+9. WARRANTY AND THIRD-PARTY RIGHTS
+
+Third-party components remain subject to their
+respective licenses, copyright notices, disclaimers
+and applicable conditions.
+
+No endorsement by the original authors is implied.
+
+END OF CANDIDATE THIRD-PARTY NOTICES

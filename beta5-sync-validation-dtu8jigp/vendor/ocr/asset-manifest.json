@@ -1,0 +1,20 @@
+{
+  "engine": "Tesseract 5.5.5",
+  "leptonica": "1.87.0 with security backport",
+  "interfaceVersion": 1,
+  "environment": "worker",
+  "assets": {
+    "filament-ocr.js": {
+      "bytes": 68124,
+      "sha256": "25a9df96f7973f887342da8d5ffd8fb55016f8a20e0e5862be94ca7af5f166c7"
+    },
+    "filament-ocr.wasm": {
+      "bytes": 1680218,
+      "sha256": "a60d47028325a4f714cc341862279f494569c11d670c3eee4f97a4883a339f7b"
+    },
+    "eng.traineddata": {
+      "bytes": 5199098,
+      "sha256": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "node_modules/@firebase/util": {
+    "name": "@firebase/util",
+    "version": "1.15.4",
+    "license": "Apache-2.0",
+    "integrity": "sha512-gH8uzWK4Iar/utbiSDqYTaCFVI9rGDGgbGt6eebInKmobQ+jm5aWvDPsFG8YJ9aP+rk/gOYNWa7XFSTS1+aXbA==",
+    "bytesInOutput": 11705
+  },
+  "node_modules/@firebase/component": {
+    "name": "@firebase/component",
+    "version": "0.7.6",
+    "license": "Apache-2.0",
+    "integrity": "sha512-M9+ay4ux2loCZdhZtzTiQZCuP3TSfJRQ4jBKRUj5iPZyJj7Rxch/9PL2DijRV8142Ma8fpdo7tu0Bh1IGtDi5w==",
+    "bytesInOutput": 4404
+  },
+  "node_modules/@firebase/app": {
+    "name": "@firebase/app",
+    "version": "0.16.8",
+    "license": "Apache-2.0",
+    "integrity": "sha512-S2FpkaySmG+sUTJ93c8GwySfUOKSLaHJVuQokWHoZmH3qrQQKvWk3A3lYfKu7ytpBbsppNB/+WbJDzOvaoGKlA==",
+    "bytesInOutput": 14001
+  },
+  "node_modules/@firebase/logger": {
+    "name": "@firebase/logger",
+    "version": "0.5.2",
+    "license": "Apache-2.0",
+    "integrity": "sha512-J2VO4NFTc0xQFrxV1B/lm5balicm9cwuX2acR9Yn41fN8KgUeQFo+VJV222IqW2FPSXKDu9uo5WdQFWf9TPbYg==",
+    "bytesInOutput": 2247
+  },
+  "node_modules/idb": {
+    "name": "idb",
+    "version": "7.1.1",
+    "license": "ISC",
+    "integrity": "sha512-gchesWBzyvGHRO9W8tzUWFDycow5gwjvFKfyV9FF32Y7F50yZMp7mP+T2mJIWFx49zicqyC4uefHM17o6xKIVQ==",
+    "bytesInOutput": 3064
+  },
+  "node_modules/@firebase/app-compat": {
+    "name": "@firebase/app-compat",
+    "version": "0.5.24",
+    "license": "Apache-2.0",
+    "integrity": "sha512-0RtW6DmLQ+ICYG0t4wt3xhodDoYXwJmaAVfrvBW6p77I3PAemB+64zQxxpm1eG8BgE+CW6L4nYGTxNfeF3hIEQ==",
+    "bytesInOutput": 3046
+  },
+  "node_modules/firebase": {
+    "name": "firebase",
+    "version": "13.5.0",
+    "license": "Apache-2.0",
+    "integrity": "sha512-9UzXCKt0Gei0zrrU5C0jGx8huEfgtcjGmKezd+a43QgPe0/E3IK4G5r8Pl76CbaurPuPFLV8N1xVK/IX+mPfkg==",
+    "bytesInOutput": 69
+  },
+  "node_modules/@firebase/auth": {
+    "name": "@firebase/auth",
+    "version": "1.13.12",
+    "license": "Apache-2.0",
+    "integrity": "sha512-2s7LplM5LShicsE1F1YanJoZnFO5uAtFeIdbKOl16RdCOS1QQFmSUKVtY1m5y9eKhxiLY/YKAZ7BJJg0VLEYsQ==",
+    "bytesInOutput": 133530
+  },
+  "node_modules/@firebase/auth-compat": {
+    "name": "@firebase/auth-compat",
+    "version": "0.6.17",
+    "license": "Apache-2.0",
+    "integrity": "sha512-0fxZi+smUYFdjPwl4dX0x7HfASMhClYJGZ6H3lzArmtGk0eUCUDJJDMAI8UREd+5rbXPX1bdOW6bKm+/CdLYGA==",
+    "bytesInOutput": 12037
+  },
+  "node_modules/@firebase/webchannel-wrapper": {
+    "name": "@firebase/webchannel-wrapper",
+    "version": "1.0.7",
+    "license": "Apache-2.0",
+    "integrity": "sha512-phBFwieDLvkZGYN9CE9ZFNEIoBVksprzsnCzQejCmCHtgwCXReeuRpoEGN9C4EbhONztv8NRV1tau6Rb9pONwQ==",
+    "bytesInOutput": 50913
+  },
+  "node_modules/tslib": {
+    "name": "tslib",
+    "version": "2.9.1",
+    "license": "0BSD",
+    "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+    "bytesInOutput": 299
+  },
+  "node_modules/re2js": {
+    "name": "re2js",
+    "version": "2.11.0",
+    "license": "MIT",
+    "integrity": "sha512-AUEYOZh80ndDTsO4lge/I158J/3DPdBMyl1Al7v01bRbLfbrmTAYY+QzJaNNhNosEyyl0JsPw6aXL/TOCrru0Q==",
+    "bytesInOutput": 152588
+  },
+  "node_modules/@firebase/firestore": {
+    "name": "@firebase/firestore",
+    "version": "4.21.0",
+    "license": "Apache-2.0",
+    "integrity": "sha512-2TxqkBA//xFACRZhFkq86E91IgzAwh8VXRYrlbeMT05f7xsaNxojVbmwNZZa1FsSq+rQGInAUfFZIyS5oCUAFA==",
+    "bytesInOutput": 369363
+  },
+  "node_modules/@firebase/firestore-compat": {
+    "name": "@firebase/firestore-compat",
+    "version": "0.4.19",
+    "license": "Apache-2.0",
+    "integrity": "sha512-wjFbpKYHOvFVh62pXh1GpPKDx+LTZabHQqcxKJY3+gC+t53eJXP2FdJYXJAAoPyxPD8AZHaYPXVFBw350VwZVg==",
+    "bytesInOutput": 12271
+  }
+}

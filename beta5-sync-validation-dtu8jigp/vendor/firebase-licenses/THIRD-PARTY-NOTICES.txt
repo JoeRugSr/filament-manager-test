@@ -1,0 +1,49 @@
+FILAMENT MANAGER
+CUSTOM FIREBASE BROWSER BUNDLE
+THIRD-PARTY SOFTWARE NOTICES
+
+Bundle components:
+
+Firebase JavaScript SDK 13.5.0
+Copyright Google LLC and respective contributors.
+License: Apache-2.0
+Official upstream license preserved in licenses/.
+
+Closure Net
+Copyright Closure Library Authors.
+License: Apache-2.0
+Official upstream license preserved in licenses/.
+
+RE2JS 2.11.0
+Copyright Oleksii Vasyliev.
+License: MIT
+Full package license preserved in licenses/.
+
+IDB 7.1.1
+Copyright Jake Archibald.
+License: ISC
+Full package license preserved in licenses/.
+
+tslib 2.9.1
+Copyright as stated in the accompanying package license.
+Declared license: 0BSD
+Package license and available notices preserved in licenses/.
+
+BUILD MODIFICATION NOTICE
+
+This browser bundle was assembled for Filament Manager
+using esbuild 0.28.2 and Firebase's browser-compatible
+App, Authentication and Firestore module entry points.
+
+The RE2JS dependency was pinned to version 2.11.0
+to address security advisory GHSA-gg6h-894w-4m9c.
+
+This is a custom distribution build, not an official
+Firebase prebuilt browser bundle.
+
+The accompanying package inventory, full license texts,
+and generated legal notices form part of this attribution
+documentation.
+
+No affiliation with or endorsement by the upstream
+software authors is implied.
